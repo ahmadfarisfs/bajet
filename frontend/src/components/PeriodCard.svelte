@@ -1,5 +1,5 @@
 <script>
-  import { fmtShort, fmtIDR, isActive, daysLeft, daysUntil, isOverdue } from '../lib/utils.js'
+  import { fmtShort, fmtIDR, isActive, daysLeft, daysUntil, isOverdue, daysBetween } from '../lib/utils.js'
   import { api } from '../lib/api.js'
   import { i18n } from '../lib/i18n.js'
 
@@ -73,7 +73,7 @@
   <div class="header">
     <span class="badge">P{local.period_number}</span>
     <div class="meta">
-      <span class="dates">{fmtShort(local.start_date)} – {fmtShort(local.end_date)}</span>
+      <span class="dates">{fmtShort(local.start_date)} – {fmtShort(local.end_date)}<span class="dur num">{$i18n.daysShort(daysBetween(local.start_date, local.end_date))}</span></span>
       {#if isCurrent}
         <span class="tag" class:urgent={remaining <= 1}>{remaining <= 0 ? $i18n.lastDay : $i18n.daysLeftN(remaining)}</span>
       {:else if overdue}
@@ -173,6 +173,12 @@
 
   .meta { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
   .dates { font-size: 14px; font-weight: 600; }
+  .dur {
+    margin-left: 6px; padding: 1px 7px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    font-size: 12px; font-weight: 700; color: var(--text-muted);
+  }
   .tag { font-size: 12px; font-weight: 600; color: var(--pumpkin); }
   .tag.urgent { color: var(--danger); }
   .tag.muted { color: var(--text-light); font-weight: 500; }
